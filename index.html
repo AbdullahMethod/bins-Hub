@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER BIN GENERATOR</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00ff9d;
+            --primary-glow: rgba(0, 255, 157, 0.7);
+            --secondary: #0088ff;
+            --danger: #ff0055;
+            --bg: #0a0a14;
+            --card: rgba(10, 15, 25, 0.85);
+            --text: #e0e0ff;
+            --telegram: #24A1DE;
+            --scan-line: rgba(0, 255, 157, 0.1);
+            --terminal: #0aff0a;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background */
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 157, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 157, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -2;
+            animation: gridMove 20s linear infinite;
+        }
+
+        .scan-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to bottom, transparent, var(--scan-line), transparent);
+            z-index: -1;
+            animation: scan 4s linear infinite;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        @keyframes scan {
+            0% { top: 0%; opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { top: 100%; opacity: 0.5; }
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            padding-bottom: 100px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .terminal-card {
+            background: var(--card);
+            padding: 2.5rem;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 700px;
+            text-align: center;
+            border: 1px solid rgba(0, 255, 157, 0.3);
+            box-shadow: 
+                0 0 25px rgba(0, 255, 157, 0.2),
+                inset 0 0 15px rgba(0, 255, 157, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Glitch effect for title */
+        .glitch-container {
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-top: 0;
+            margin-bottom: 5px;
+            text-shadow: 
+                0 0 10px var(--primary-glow),
+                0 0 20px var(--primary-glow);
+            position: relative;
+            animation: textGlow 2s ease-in-out infinite alternate;
+        }
+
+        .glitch {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.8;
+        }
+
+        .glitch:nth-child(2) {
+            color: var(--secondary);
+            animation: glitch-anim-1 2.5s infinite;
+            clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+        }
+
+        .glitch:nth-child(3) {
+            color: var(--danger);
+            animation: glitch-anim-2 3s infinite;
+            clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+        }
+
+        @keyframes glitch-anim-1 {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-3px); }
+            40% { transform: translateX(3px); }
+            60% { transform: translateX(-3px); }
+            80% { transform: translateX(3px); }
+        }
+
+        @keyframes glitch-anim-2 {
+            0%, 100% { transform: translateX(0); }
+            10% { transform: translateX(3px); }
+            30% { transform: translateX(-3px); }
+            50% { transform: translateX(3px); }
+            70% { transform: translateX(-3px); }
+            90% { transform: translateX(3px); }
+        }
+
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 10px var(--primary-glow), 0 0 20px var(--primary-glow); }
+            100% { text-shadow: 0 0 15px var(--primary-glow), 0 0 30px var(--primary-glow), 0 0 40px var(--primary-glow); }
+        }
+
+        h2 {
+            font-size: 1rem;
+            color: #8a8aff;
+            margin-top: 0;
+            margin-bottom: 30px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        h2:after {
+            content: '_';
+            animation: blink 1s step-end infinite;
+            color: var(--primary);
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .controls {
+            display: grid;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cyber-input {
+            width: 100%;
+            padding: 14px;
+            background: rgba(0, 20, 30, 0.7);
+            border: 1px solid rgba(0, 255, 157, 0.5);
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            color: var(--terminal);
+            outline: none;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .cyber-input:focus {
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.5);
+            border-color: var(--primary);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        button {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            font-family: 'Courier New', monospace;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #gen-btn {
+            background: linear-gradient(45deg, rgba(0, 255, 157, 0.1), rgba(0, 136, 255, 0.1));
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        
+        #gen-btn:hover {
+            background: linear-gradient(45deg, rgba(0, 255, 157, 0.3), rgba(0, 136, 255, 0.3));
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.5);
+            transform: translateY(-2px);
+        }
+
+        #gen-btn:active {
+            transform: translateY(1px);
+        }
+
+        #copy-btn {
+            background: linear-gradient(45deg, rgba(255, 0, 85, 0.1), rgba(255, 0, 85, 0.2));
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            display: none;
+        }
+        
+        #copy-btn:hover {
+            background: linear-gradient(45deg, rgba(255, 0, 85, 0.3), rgba(255, 0, 85, 0.4));
+            box-shadow: 0 0 20px rgba(255, 0, 85, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .result-container {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(5, 10, 20, 0.7);
+            border-radius: 4px;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            position: relative;
+        }
+
+        .result-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .result-container::-webkit-scrollbar-track {
+            background: rgba(0, 20, 30, 0.5);
+            border-radius: 4px;
+        }
+
+        .result-container::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        .cyber-tag {
+            background: rgba(0, 30, 60, 0.7);
+            padding: 8px 15px;
+            border-radius: 2px;
+            font-family: monospace;
+            font-size: 1.2rem;
+            border: 1px solid rgba(0, 255, 157, 0.3);
+            color: var(--terminal);
+            position: relative;
+            overflow: hidden;
+            animation: tagPulse 3s infinite;
+        }
+
+        @keyframes tagPulse {
+            0%, 100% { box-shadow: 0 0 5px rgba(0, 255, 157, 0.3); }
+            50% { box-shadow: 0 0 10px rgba(0, 255, 157, 0.6); }
+        }
+
+        .empty-msg { 
+            color: #8a8aff; 
+            font-style: italic;
+            font-size: 1.1rem;
+            width: 100%;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .telegram-float {
+            position: fixed;
+            width: 70px;
+            height: 70px;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--telegram);
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            box-shadow: 
+                0 0 15px rgba(36, 161, 222, 0.7),
+                inset 0 0 10px rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+            z-index: 1000;
+            text-decoration: none;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .telegram-float:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 25px rgba(36, 161, 222, 0.9);
+        }
+
+        .telegram-icon {
+            width: 35px;
+            height: 35px;
+            fill: white;
+        }
+
+        .hacker-text {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: var(--primary);
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .bin-counter {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-family: monospace;
+        }
+
+        /* Matrix rain effect */
+        .matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        /* Terminal typing effect for empty message */
+        .typing {
+            overflow: hidden;
+            border-right: 2px solid var(--primary);
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--primary); }
+        }
+
+        /* Loading animation */
+        .loading {
+            display: none;
+            width: 60px;
+            height: 60px;
+            margin: 20px auto;
+            position: relative;
+        }
+
+        .loading:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 4px solid transparent;
+            border-top-color: var(--primary);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .terminal-card {
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .telegram-float {
+                width: 60px;
+                height: 60px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated background elements -->
+    <div class="cyber-grid"></div>
+    <div class="scan-line"></div>
+    
+    <div class="container">
+        <div class="terminal-card">
+            <div class="glitch-container">
+                <h1>CYBER BIN GENERATOR</h1>
+                <h1 class="glitch">CYBER BIN GENERATOR</h1>
+                <h1 class="glitch">CYBER BIN GENERATOR</h1>
+            </div>
+            
+            <h2>SYSTEM: VISA BIN GENERATION v2.0</h2>
+            
+            <div class="hacker-text">[SYSTEM READY]</div>
+            <div class="bin-counter" id="counter">BINS: 0</div>
+            
+            <div class="controls">
+                <div class="input-group">
+                    <label for="quantity"><i class="fas fa-hashtag"></i> QUANTITY</label>
+                    <input type="number" id="quantity" class="cyber-input" value="100" min="1" max="50000">
+                </div>
+                
+                <div class="btn-group">
+                    <button id="gen-btn"><i class="fas fa-bolt"></i> GENERATE</button>
+                    <button id="copy-btn"><i class="fas fa-copy"></i> COPY LIST</button>
+                </div>
+            </div>
+
+            <div class="loading" id="loading"></div>
+            
+            <div class="result-container" id="result-area">
+                <span class="empty-msg typing">READY FOR BIN GENERATION...</span>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://t.me/ABDULLAHMETHOD" target="_blank" class="telegram-float">
+        <svg class="telegram-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"></path>
+        </svg>
+    </a>
+
+    <script>
+        let currentPrefixes = [];
+
+        const genBtn = document.getElementById('gen-btn');
+        const copyBtn = document.getElementById('copy-btn');
+        const resultArea = document.getElementById('result-area');
+        const quantityInput = document.getElementById('quantity');
+        const loading = document.getElementById('loading');
+        const counter = document.getElementById('counter');
+
+        // Add sound effects (optional - browser may require user interaction first)
+        const playSound = (type) => {
+            try {
+                if (type === 'generate') {
+                    // Beep sound for generation
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = 800;
+                    oscillator.type = 'sine';
+                    
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                    
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.5);
+                }
+            } catch (e) {
+                // Sound not supported or user hasn't interacted yet
+            }
+        };
+
+        // Matrix rain effect (simplified)
+        function createMatrixRain() {
+            const chars = "01";
+            const resultContainer = document.getElementById('result-area');
+            
+            // Only create effect if there are many bins
+            if (currentPrefixes.length > 50) {
+                const matrixOverlay = document.createElement('div');
+                matrixOverlay.className = 'matrix-rain';
+                matrixOverlay.id = 'matrix-overlay';
+                document.body.appendChild(matrixOverlay);
+                
+                // Create falling characters
+                for (let i = 0; i < 20; i++) {
+                    const char = document.createElement('div');
+                    char.textContent = chars.charAt(Math.floor(Math.random() * chars.length));
+                    char.style.position = 'absolute';
+                    char.style.color = 'var(--primary)';
+                    char.style.fontSize = '14px';
+                    char.style.left = Math.random() * 100 + '%';
+                    char.style.top = '-20px';
+                    char.style.opacity = '0.7';
+                    matrixOverlay.appendChild(char);
+                    
+                    // Animate falling
+                    const duration = 2 + Math.random() * 3;
+                    char.animate([
+                        { transform: 'translateY(0px)', opacity: 0 },
+                        { transform: `translateY(${window.innerHeight + 20}px)`, opacity: 0 }
+                    ], {
+                        duration: duration * 1000,
+                        easing: 'linear',
+                        iterations: 1
+                    });
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        if (char.parentNode) {
+                            char.parentNode.removeChild(char);
+                        }
+                    }, duration * 1000);
+                }
+                
+                // Remove overlay after a moment
+                setTimeout(() => {
+                    if (matrixOverlay.parentNode) {
+                        matrixOverlay.parentNode.removeChild(matrixOverlay);
+                    }
+                }, 3000);
+            }
+        }
+
+        genBtn.addEventListener('click', () => {
+            const qty = parseInt(quantityInput.value);
+            
+            if (!qty || qty < 1) {
+                // Create error effect
+                quantityInput.style.borderColor = 'var(--danger)';
+                quantityInput.style.boxShadow = '0 0 15px var(--danger)';
+                setTimeout(() => {
+                    quantityInput.style.borderColor = 'rgba(0, 255, 157, 0.5)';
+                    quantityInput.style.boxShadow = 'none';
+                }, 1000);
+                return;
+            }
+            
+            if (qty > 50000) {
+                quantityInput.style.borderColor = 'var(--danger)';
+                quantityInput.style.boxShadow = '0 0 15px var(--danger)';
+                setTimeout(() => {
+                    quantityInput.style.borderColor = 'rgba(0, 255, 157, 0.5)';
+                    quantityInput.style.boxShadow = 'none';
+                }, 1000);
+                return;
+            }
+
+            // Show loading
+            loading.style.display = 'block';
+            resultArea.innerHTML = '';
+            playSound('generate');
+            
+            // Simulate processing delay for effect
+            setTimeout(() => {
+                const generatedSet = new Set();
+                while(generatedSet.size < qty) {
+                    const rand = Math.floor(Math.random() * 100000);
+                    const suffix = String(rand).padStart(5, '0');
+                    generatedSet.add("4" + suffix);
+                }
+
+                currentPrefixes = Array.from(generatedSet);
+
+                resultArea.innerHTML = '';
+                
+                // Add hacker-like generation effect
+                let i = 0;
+                const addNextBin = () => {
+                    if (i < currentPrefixes.length) {
+                        const tag = document.createElement('div');
+                        tag.className = 'cyber-tag';
+                        tag.textContent = currentPrefixes[i];
+                        resultArea.appendChild(tag);
+                        
+                        // Add a slight visual effect for each new bin
+                        tag.style.opacity = '0';
+                        tag.style.transform = 'translateY(-10px)';
+                        
+                        setTimeout(() => {
+                            tag.style.transition = 'all 0.3s';
+                            tag.style.opacity = '1';
+                            tag.style.transform = 'translateY(0)';
+                        }, 10);
+                        
+                        i++;
+                        counter.textContent = `BINS: ${i}`;
+                        
+                        // Speed up as we go
+                        const delay = i < 50 ? 10 : 0;
+                        setTimeout(addNextBin, delay);
+                    } else {
+                        // Finished
+                        loading.style.display = 'none';
+                        copyBtn.style.display = 'block';
+                        copyBtn.textContent = 'COPY LIST';
+                        
+                        // Add matrix effect for large generations
+                        if (currentPrefixes.length > 100) {
+                            createMatrixRain();
+                        }
+                    }
+                };
+                
+                addNextBin();
+            }, 500);
+        });
+
+        copyBtn.addEventListener('click', () => {
+            if (currentPrefixes.length === 0) return;
+
+            const textToCopy = currentPrefixes.join('\n');
+
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                // Success effect
+                copyBtn.innerHTML = '<i class="fas fa-check"></i> COPIED!';
+                copyBtn.style.background = 'linear-gradient(45deg, rgba(0, 255, 157, 0.3), rgba(0, 255, 157, 0.5))';
+                copyBtn.style.color = '#fff';
+                copyBtn.style.borderColor = 'var(--primary)';
+                
+                // Add a flash effect to all bins
+                document.querySelectorAll('.cyber-tag').forEach(tag => {
+                    tag.style.boxShadow = '0 0 15px var(--primary)';
+                    setTimeout(() => {
+                        tag.style.boxShadow = '0 0 5px rgba(0, 255, 157, 0.3)';
+                    }, 300);
+                });
+                
+                setTimeout(() => {
+                    copyBtn.innerHTML = '<i class="fas fa-copy"></i> COPY LIST';
+                    copyBtn.style.background = 'linear-gradient(45deg, rgba(255, 0, 85, 0.1), rgba(255, 0, 85, 0.2))';
+                    copyBtn.style.color = 'var(--danger)';
+                    copyBtn.style.borderColor = 'var(--danger)';
+                }, 2000);
+            }).catch(err => {
+                // Error effect
+                copyBtn.style.background = 'linear-gradient(45deg, rgba(255, 0, 0, 0.3), rgba(255, 0, 0, 0.5))';
+                copyBtn.style.color = '#fff';
+                copyBtn.innerHTML = '<i class="fas fa-times"></i> ERROR!';
+                
+                setTimeout(() => {
+                    copyBtn.innerHTML = '<i class="fas fa-copy"></i> COPY LIST';
+                    copyBtn.style.background = 'linear-gradient(45deg, rgba(255, 0, 85, 0.1), rgba(255, 0, 85, 0.2))';
+                    copyBtn.style.color = 'var(--danger)';
+                }, 2000);
+            });
+        });
+
+        // Add some random glitch effects to the title occasionally
+        setInterval(() => {
+            if (Math.random() > 0.7) {
+                const glitchContainer = document.querySelector('.glitch-container');
+                glitchContainer.style.transform = `translateX(${Math.random() * 4 - 2}px)`;
+                
+                setTimeout(() => {
+                    glitchContainer.style.transform = 'translateX(0)';
+                }, 100);
+            }
+        }, 3000);
+
+        // Add terminal-style cursor blinking to input
+        quantityInput.addEventListener('focus', function() {
+            this.style.animation = 'blink 1s step-end infinite';
+        });
+        
+        quantityInput.addEventListener('blur', function() {
+            this.style.animation = 'none';
+        });
+    </script>
+</body>
+</html>
